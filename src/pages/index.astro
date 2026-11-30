@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import CoreValue from '../components/CoreValue.astro';
+import Access from '../components/Access.astro';
+import Control from '../components/Control.astro';
+
+const home = new URL('/', Astro.site).href;
+const description =
+  'Noova gives you GPT, Claude, Gemini, Grok, DeepSeek and more in one fast, private, reliable place. Work smarter, move faster. Begin your free trial.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${home}#organization`, name: 'Noova', url: home },
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      url: home,
+      name: 'Noova',
+      description: 'All AI in One Place',
+      inLanguage: 'en-US',
+      publisher: { '@id': `${home}#organization` },
+    },
+  ],
+};
+---
+<Base
+  title="Noova: All AI in One Place for Real Work"
+  robots="index, follow, max-image-preview:large"
+  description={description}
+  canonical={home}
+  social
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <main id="main">
+    <Hero />
+    <CoreValue />
+    <Access />
+    <Control />
+  </main>
+</Base>

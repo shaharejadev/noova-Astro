@@ -1,0 +1,54 @@
+---
+import '../styles/framework.css';
+import '../styles/css-motion.css';
+import '../styles/site.css';
+import fontUrl from '../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  robots: string;
+  description?: string;
+  canonical?: string;
+  social?: boolean;
+}
+
+const { title, robots, description, canonical, social = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="robots" content={robots}>
+<script is:inline>(function(d){d.setAttribute("data-motion","");setTimeout(function(){if(!d.hasAttribute("data-motion-ready"))d.removeAttribute("data-motion")},4000)})(document.documentElement)</script>
+<link rel="preload" as="font" type="font/woff2" href={fontUrl} crossorigin>
+{description && <meta name="description" content={description}>}
+{social && (
+  <>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Noova">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content={title}>
+    {description && <meta property="og:description" content={description}>}
+    {canonical && <meta property="og:url" content={canonical}>}
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content={title}>
+    {description && <meta name="twitter:description" content={description}>}
+  </>
+)}
+<slot name="head" />
+{canonical && <link rel="canonical" href={canonical}>}
+</head>
+<body>
+<a class="skip-link z-10000" href="#main">
+  Skip to content</a>
+<Header />
+<slot />
+<Footer />
+<script is:inline defer src="/js/css-motion.min.js"></script>
+<script is:inline defer src="/js/header.min.js"></script>
+</body>
+</html>
