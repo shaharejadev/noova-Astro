@@ -1,0 +1,33 @@
+---
+const stats = [
+  { key: 'tasks', value: '50K+', label: 'Tasks Completed Daily', text: 'Helping users get more done every single day' },
+  { key: 'models', value: '10+', label: 'AI Models', text: 'Access GPT, Claude, Gemini, and more in one place' },
+  { key: 'faster', value: '5x', label: 'Faster Workflow', text: 'Complete tasks quicker with AI-powered automation' },
+  { key: 'paid', value: '', label: 'Paid Subscribers', text: 'Complete tasks quicker with AI-powered automation', mod: true },
+  { key: 'uptime', value: '99.9%', label: 'Uptime', text: 'Reliable, fast, and always available when you need it', mod: true },
+];
+---
+<section class="stats" id="stats">
+  <img width="2048" height="1152" src="/images/stats-hills.webp" class="absolute inset-0 w-full h-full object-cover rad-0 z--1" alt="" style="object-fit:cover" loading="lazy" decoding="async" srcset="/images/stats-hills.webp 2048w, /images/stats-hills-300x169.webp 300w, /images/stats-hills-1024x576.webp 1024w, /images/stats-hills-768x432.webp 768w, /images/stats-hills-1536x864.webp 1536w" sizes="auto, (max-width: 2048px) 100vw, 2048px" />
+  <div class="container flex flex-col items-center gap-48">
+    <header class="stats-head flex flex-col items-center text-center gap-16 anim-trigger--enter anim-repeat anim-group anim-stagger anim-duration--fast">
+      <p class="eyebrow anim-child anim-effect-fade-in">Stats</p>
+      <h2 class="anim-child anim-effect-fade-in">Trusted by Teams. Powered by AI.</h2>
+      <p class="anim-child anim-effect-fade-in text-16 max-w-640">See how Noova helps users work faster, smarter, and more efficiently every day.</p>
+    </header>
+    <div class="stats-grid w-full anim-trigger--enter anim-repeat anim-group anim-stagger anim-duration--fast">
+      {stats.map((s) => (
+        <article class={`stat-card${s.mod ? ` stat-card--${s.key}` : ''} bg-white rad-24 anim-child anim-effect-fade-in`}>
+          {s.value && <p class="stat-value">{s.value}</p>}
+          <h3>{s.label}</h3>
+          <p class="stat-text text-14">{s.text}</p>
+        </article>
+      ))}
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-16 anim-trigger--enter anim-repeat anim-group anim-stagger anim-duration--fast">
+      <a class="btn btn-ink anim-child anim-effect-fade-in" href="/#pricing">Learn more</a>
+      <p class="stats-pill anim-child anim-effect-fade-in bg-white rad-full text-14 font-medium">All-in-One AI Access</p>
+      <p class="stats-pill anim-child anim-effect-fade-in bg-white rad-full text-14 font-medium">Built for Productivity</p>
+    </div>
+  </div>
+</section>

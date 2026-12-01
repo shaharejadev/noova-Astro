@@ -1,0 +1,48 @@
+---
+const plans = [
+  {
+    name: 'Free',
+    price: '$10',
+    items: ['Advance AI Tools', 'Unlock campaign features', 'Limited Services'],
+    img: 'price-hills-1',
+  },
+  {
+    name: 'Professional',
+    price: '$50',
+    items: ['Advance AI Tools', 'Unlock campaign features', 'Unlimited Services'],
+    img: 'price-hills-2',
+  },
+  {
+    name: 'Enterprise',
+    price: '$20',
+    items: ['Advance AI Tools', 'Unlock campaign features', 'Limited Services'],
+    img: 'price-hills-3',
+  },
+];
+---
+<section id="pricing">
+  <div class="container flex flex-col items-center gap-48">
+    <header class="price-head flex flex-col items-center text-center gap-16 anim-trigger--enter anim-repeat anim-group anim-stagger anim-duration--fast">
+      <p class="eyebrow anim-child anim-effect-slide--bottom-to-top">Pricing Plans</p>
+      <h2 class="anim-child anim-effect-slide--bottom-to-top">Choose the Perfect Pricing Plan</h2>
+      <p class="anim-child anim-effect-slide--bottom-to-top text-16 max-w-640">Choose a plan that fits your business needs and take your website to the next level.</p>
+    </header>
+    <div class="price-grid w-full anim-trigger--enter anim-repeat anim-group anim-stagger anim-duration--fast">
+      {plans.map((p) => (
+        <article class="price-card bg-white rad-24 anim-child anim-effect-slide--bottom-to-top">
+          <div class="price-body flex flex-col items-start gap-16">
+            <h3>{p.name}</h3>
+            <p class="price-amount"><strong>{p.price}</strong> <span>/month</span></p>
+            <ul class="price-list list-reset flex flex-col gap-12">
+              {p.items.map((item) => (
+                <li class="flex items-start gap-8"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>{item}</span></li>
+              ))}
+            </ul>
+            <a class="btn btn-ink" href="/#pricing">Start now</a>
+          </div>
+          <img width="1024" height="512" src={`/images/${p.img}-1024x512.webp`} class="price-img rad-0" alt="" style="object-fit:cover" loading="lazy" decoding="async" srcset={`/images/${p.img}-1024x512.webp 1024w, /images/${p.img}-300x150.webp 300w, /images/${p.img}-768x384.webp 768w, /images/${p.img}-1536x768.webp 1536w, /images/${p.img}-2048x1024.webp 2048w`} sizes="auto, (max-width: 1024px) 100vw, 1024px" />
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

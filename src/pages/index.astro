@@ -4,6 +4,10 @@ import Hero from '../components/Hero.astro';
 import CoreValue from '../components/CoreValue.astro';
 import Access from '../components/Access.astro';
 import Control from '../components/Control.astro';
+import Pricing from '../components/Pricing.astro';
+import Stats from '../components/Stats.astro';
+import Cta from '../components/Cta.astro';
+import Marquee from '../components/Marquee.astro';
 
 const home = new URL('/', Astro.site).href;
 const description =
@@ -37,5 +41,9 @@ const schema = {
     <CoreValue />
     <Access />
     <Control />
+    <Pricing />
+    <Stats />
+    <Cta />
+    <Marquee />
   </main>
 </Base>
